@@ -2,55 +2,31 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b12"><title>Suspense Studio — Shorts</title>
+<meta name="theme-color" content="#090b12">
+<title>Suspense Studio</title>
 <style>
-:root{color-scheme:dark;--bg:#090b12;--panel:#121724;--line:#293247;--muted:#9ca8bd;--accent:#a78bfa;--pink:#fb7185}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#25163b 0,transparent 40%),var(--bg);color:#f7f7fb;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:1040px;margin:auto;padding:24px 16px 60px}.top{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#a78bfa,#fb7185);display:grid;place-items:center;font-size:22px}
-h1{font-size:22px;margin:0} .sub{color:var(--muted);font-size:13px;margin-top:3px}
-.panel{background:#121724eF;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0003}
-h2{font-size:16px;margin:0 0 13px}.hint{color:var(--muted);font-size:13px;line-height:1.5}
-label{display:block;color:#cbd5e1;font-size:13px;margin:10px 0 6px}input,textarea,button{font:inherit}input[type=text],textarea,input[type=number]{width:100%;background:#0b101a;color:white;border:1px solid var(--line);border-radius:10px;padding:11px}textarea{min-height:90px;resize:vertical}
-input[type=file]{width:100%;color:var(--muted);font-size:13px} .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{border:0;border-radius:11px;padding:12px 16px;background:linear-gradient(110deg,#8b5cf6,#d9468f);color:white;font-weight:700;cursor:pointer}
-button.secondary{background:#202a3c;border:1px solid #39465d}button:disabled{opacity:.5;cursor:not-allowed}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.scene{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0;background:#0c121e}
-.scenehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.scenehead strong{font-size:14px}.scenegrid{display:grid;grid-template-columns:1fr 110px;gap:10px}
-.previewwrap{display:flex;justify-content:center;margin:14px 0}.preview{width:min(240px,65vw);aspect-ratio:9/16;background:#05070c;border:1px solid #39465d;border-radius:16px;overflow:hidden}
-canvas{width:100%;height:100%;display:block}.status{color:#c4b5fd;font-size:13px;margin-top:10px;white-space:pre-wrap}
-small{color:var(--muted)}.pill{display:inline-block;background:#261e3b;color:#d8c8ff;border-radius:99px;padding:5px 9px;font-size:11px;margin-left:6px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:14px}.scenegrid{grid-template-columns:1fr}}
-</style></head>
+:root{color-scheme:dark;--bg:#080a10;--panel:#121722;--line:#293244;--muted:#a5afc2;--purple:#9b87f5;--pink:#f36b91}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#382052 0,transparent 42%),var(--bg);color:#f8f8fc;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:850px;margin:auto;padding:34px 18px 64px}.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:25px}h1{font-size:25px;margin:0}.tag{color:#c4b5fd;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.hero{padding:48px 0 28px}.eyebrow{color:#c4b5fd;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.hero h2{font-size:clamp(32px,7vw,54px);line-height:1.04;letter-spacing:-.04em;margin:12px 0}.hero p{color:var(--muted);line-height:1.65;max-width:620px;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}a.btn{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;padding:14px 19px;border-radius:12px;font-weight:750}.primary{background:linear-gradient(110deg,#8b5cf6,#db5b9a);color:white}.secondary{border:1px solid var(--line);background:#151c29;color:#e5e7eb}
+.panel{border:1px solid var(--line);background:#111722eF;border-radius:18px;padding:20px;margin:14px 0}.panel h3{margin:0 0 12px;font-size:17px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{background:#0b1019;border:1px solid #242d3d;border-radius:13px;padding:14px}.num{color:#c4b5fd;font-weight:800;font-size:12px}.step strong{display:block;margin:7px 0}.step p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}.note{font-size:13px;color:var(--muted);line-height:1.6}
+@media(max-width:620px){.steps{grid-template-columns:1fr}.hero{padding-top:36px}.panel{padding:16px}}
+</style>
+</head>
 <body><main>
-<header class="top"><div class="logo">🎬</div><div><h1>Suspense Studio <span class="pill">BETA</span></h1><div class="sub">Monte seu vídeo vertical para YouTube Shorts</div></div></header>
-<section class="panel"><h2>1. Dados do vídeo</h2>
-<label for="title">Título</label><input id="title" type="text" value="NÃO OLHE PARA TRÁS">
-<div class="grid"><div><label for="audio">Narração em áudio (MP3, WAV ou WebM)</label><input id="audio" type="file" accept="audio/*"></div><div><label for="duration">Duração de cada cena (segundos)</label><input id="duration" type="number" id="duration" min="2" max="8" value="4"></div></div>
-<p class="hint">Adicione a narração gerada no seu fluxo do Activepieces. Depois, coloque uma imagem para cada cena e ajuste os textos. O editor monta um vídeo vertical com a narração.</p>
+<header class="brand"><div class="mark">🎬</div><div><h1>Suspense Studio</h1><div class="tag">Histórias que prendem até o fim</div></div></header>
+<section class="hero">
+<div class="eyebrow">Seu estúdio de Shorts</div>
+<h2>Transforme a narração em um vídeo de verdade.</h2>
+<p>Para editar com linha do tempo, várias faixas, legendas animadas, transições, efeitos e exportação de vídeo, vamos usar o Cutaway — um editor de código aberto que funciona no navegador.</p>
+<div class="actions"><a class="btn primary" href="https://cutaway-one.vercel.app/" target="_blank" rel="noopener">Abrir editor de vídeo ↗</a><a class="btn secondary" href="https://github.com/S07K/cutaway" target="_blank" rel="noopener">Ver código no GitHub ↗</a></div>
 </section>
-<section class="panel"><h2>2. Cenas do suspense</h2><div id="scenes"></div>
-<div class="actions"><button class="secondary" id="add">＋ Adicionar cena</button><button class="secondary" id="sample">Carregar exemplo</button></div></section>
-<section class="panel"><h2>3. Prévia e exportação</h2><div class="previewwrap"><div class="preview"><canvas id="preview" width="360" height="640"></canvas></div></div>
-<div class="actions"><button id="play">▶ Pré-visualizar</button><button id="export">⬇ Gerar vídeo</button></div><div class="status" id="status">Pronto para montar. O arquivo será exportado em WebM (formato de vídeo aceito pelo YouTube).</div>
-</section>
-<p class="hint">Dica: use imagens verticais escuras, frases curtas e cenas de 3 a 5 segundos para manter o ritmo. Esta primeira versão renderiza no próprio navegador; não publica automaticamente no YouTube.</p>
-</main>
-<script>
-const $=id=>document.getElementById(id), canvas=$('preview'),ctx=canvas.getContext('2d');let scenes=[],audioURL=null,playing=false;
-function addScene(text='Algo se mexeu no corredor...',file=null){scenes.push({text,file,url:file?URL.createObjectURL(file):null});renderScenes()}
-function renderScenes(){const root=$('scenes');root.innerHTML='';scenes.forEach((s,i)=>{const el=document.createElement('div');el.className='scene';el.innerHTML='<div class="scenehead"><strong>CENA '+String(i+1).padStart(2,'0')+'</strong><button class="secondary" data-del="'+i+'" style="padding:6px 10px">Remover</button></div><div class="scenegrid"><div><label>Texto que aparece na tela</label><textarea data-text="'+i+'" rows="2"></textarea></div><div><label>Imagem da cena</label><input data-img="'+i+'" type="file" accept="image/*"></div></div>';root.appendChild(el);el.querySelector('textarea').value=s.text;el.querySelector('[data-del]').onclick=()=>{scenes.splice(i,1);renderScenes()};el.querySelector('textarea').oninput=e=>{s.text=e.target.value;draw(i)};el.querySelector('input').onchange=e=>{const f=e.target.files[0];if(f){s.file=f;s.url=URL.createObjectURL(f);draw(i)}}})}
-function draw(i=0){const s=scenes[i]||{text:'SEU SUSPENSE COMEÇA AQUI...'};ctx.fillStyle='#090b12';ctx.fillRect(0,0,360,640);if(s.url){const im=new Image();im.onload=()=>{const scale=Math.max(360/im.width,640/im.height),w=im.width*scale,h=im.height*scale;ctx.drawImage(im,(360-w)/2,(640-h)/2,w,h);overlay(s)};im.src=s.url}else{const g=ctx.createLinearGradient(0,0,360,640);g.addColorStop(0,'#291b3c');g.addColorStop(1,'#05070c');ctx.fillStyle=g;ctx.fillRect(0,0,360,640);overlay(s)}}
-function overlay(s){ctx.fillStyle='rgba(0,0,0,.38)';ctx.fillRect(0,0,360,640);ctx.fillStyle='#fb7185';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('UMA HISTÓRIA DE SUSPENSE',180,90);ctx.fillStyle='white';ctx.font='bold 28px system-ui';wrap(s.text,180,300,300,36);ctx.fillStyle='#c4b5fd';ctx.font='bold 13px system-ui';ctx.fillText('CONTINUA... ',180,580)}
-function wrap(t,x,y,max,line){const words=(t||'').split(' ');let row='';let lines=[];for(const w of words){let test=row+w+' ';if(ctx.measureText(test).width>max&&row){lines.push(row);row=w+' '}else row=test}lines.push(row);let start=y-(lines.length-1)*line/2;lines.forEach((v,i)=>ctx.fillText(v.trim(),x,start+i*line))}
-$('add').onclick=()=>addScene();$('sample').onclick=()=>{scenes=[];['Às 3h17, o celular vibrou.','A mensagem dizia: “Não abra a porta.”','Mas alguém do lado de fora sussurrou meu nome.','Então chegou outra mensagem... do meu próprio número.','“EU JÁ ENTREI.”'].forEach(t=>addScene(t))};
-$('audio').onchange=e=>{if(audioURL)URL.revokeObjectURL(audioURL);if(e.target.files[0])audioURL=URL.createObjectURL(e.target.files[0])};
-$('play').onclick=async()=>{if(!scenes.length)addScene();let i=0;playing=true;$('status').textContent='Prévia em reprodução...';let a=audioURL?new Audio(audioURL):null;if(a){a.currentTime=0;a.play().catch(()=>{})}while(playing&&i<scenes.length){draw(i);await new Promise(r=>setTimeout(r,Number($('duration').value||4)*1000));i++}playing=false;if(a)a.pause();$('status').textContent='Prévia encerrada.'};
-$('export').onclick=async()=>{if(!scenes.length){$('status').textContent='Adicione pelo menos uma cena.';return}if(!window.MediaRecorder){$('status').textContent='Este navegador não permite exportação de vídeo. Tente abrir no Chrome.';return}
-const seconds=Math.max(2,Math.min(8,Number($('duration').value)||4)),total=seconds*scenes.length;let stream=canvas.captureStream(30),audio=null,ac=null,source=null,dest=null;
-try{if(audioURL){ac=new(window.AudioContext||window.webkitAudioContext)();await ac.resume();dest=ac.createMediaStreamDestination();audio=new Audio(audioURL);audio.crossOrigin='anonymous';source=ac.createMediaElementSource(audio);source.connect(dest);source.connect(ac.destination);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}}
-catch(e){$('status').textContent='Não consegui preparar o áudio neste navegador: '+e.message;return}
-const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))||'';let rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined),chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='shorts-suspense.webm';a.click();$('status').textContent='Vídeo gerado! Selecione o arquivo baixado para assistir e publicar. Duração visual: '+total+' segundos.';stream.getTracks().forEach(t=>t.stop());if(ac)ac.close()};rec.start();if(audio)audio.play().catch(()=>{});
-const start=performance.now();function frame(now){let elapsed=(now-start)/1000,idx=Math.min(scenes.length-1,Math.floor(elapsed/seconds));draw(idx);if(elapsed<total&&rec.state==='recording')requestAnimationFrame(frame);else if(rec.state==='recording')rec.stop()}$('status').textContent='Gerando vídeo... mantenha esta página aberta.';requestAnimationFrame(frame)
-};
-addScene('A porta estava trancada por dentro.');draw(0);
-</script></body></html>
+<section class="panel"><h3>Como montar seu Short</h3><div class="steps">
+<div class="step"><div class="num">PASSO 01</div><strong>Abra o editor</strong><p>Toque em “Abrir editor de vídeo”. O Cutaway abre em outra aba, sem precisar criar conta.</p></div>
+<div class="step"><div class="num">PASSO 02</div><strong>Importe seus arquivos</strong><p>Adicione a narração, imagens ou vídeos das cenas. O editor mantém os arquivos no próprio navegador.</p></div>
+<div class="step"><div class="num">PASSO 03</div><strong>Edite e exporte</strong><p>Organize as cenas na linha do tempo, sincronize as legendas e exporte em MP4 ou WebM.</p></div>
+</div></section>
+<section class="panel"><h3>O que muda agora?</h3><p class="note">O editor beta antigo foi retirado da página inicial porque não oferecia uma edição completa. O fluxo de roteiros e narração no Activepieces continua separado e não foi apagado. A integração automática entre esse fluxo e o editor ainda não está pronta — por enquanto, será necessário importar os arquivos no Cutaway.</p></section>
+<p class="note">Cutaway é um projeto independente e de código aberto. O editor processa a mídia localmente no navegador; o desempenho e a exportação dependem do aparelho e do navegador utilizados.</p>
+</main></body></html>
